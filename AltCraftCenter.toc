@@ -1,0 +1,25 @@
+## Interface: 16001
+## Title: |cffe6b34dAltCraftCenter|r
+## Notes: All the professions and recipes of your characters in one window, with crafting cost, sale profit and disenchant profit.
+## Notes-esES: Todas las profesiones y recetas de tus personajes del reino en una sola ventana, con coste, ganancia y ganancia al desencantar.
+## Notes-esMX: Todas las profesiones y recetas de tus personajes del reino en una sola ventana, con coste, ganancia y ganancia al desencantar.
+## Author: Kevin
+## Version: 0.3.0
+## Category: Professions
+## IconTexture: Interface\Icons\Trade_BlackSmithing
+## SavedVariables: AltCraftCenterDB
+## OptionalDeps: Auctionator, Disenchantry, WhatsTraining, Blizzard_Professions
+## AddonCompartmentFunc: AltCraftCenter_OnAddonCompartmentClick
+
+Libs\LibStub.lua
+Libs\CallbackHandler-1.0.lua
+Libs\LibDataBroker-1.1.lua
+Libs\LibDBIcon-1.0.lua
+
+Locale.lua
+Data.lua
+SkillData.lua
+Pricing.lua
+UI.lua
+ProfessionsHook.lua
+Core.lua
