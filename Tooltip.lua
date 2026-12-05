@@ -109,6 +109,32 @@ function Tooltip.Knowers(itemID, lines)
     if #list > 0 then return list end
 end
 
+-- Texto "Requiere %s (%d)" del cliente convertido en patrón.
+local function formatPattern(format)
+    if type(format) ~= "string" then return end
+    local pattern = format:gsub("%%%d?%$?s", "\1"):gsub("%%%d?%$?d", "\2")
+    pattern = pattern:gsub("[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%0")
+    return "^" .. pattern:gsub("\1", ".+"):gsub("\2", "%%d+") .. "$"
+end
+
+-- Línea tras la que va el aviso: el requisito de profesión; si no, "Ya conocido".
+local function anchorLine(tooltip)
+    local name = tooltip.GetName and tooltip:GetName()
+    if not name or not tooltip.NumLines then return end
+    local requires = formatPattern(ITEM_MIN_SKILL)
+    local known
+    for i = 2, tooltip:NumLines() do
+        local line = _G[name .. "TextLeft" .. i]
+        local text = line and line:GetText()
+        if type(text) == "string" and not secret(text) then
+            local plain = text:match("^[^\n]*"):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
+            if requires and plain:find(requires) then return line, text end
+            if plain == ITEM_SPELL_KNOWN then known = line end
+        end
+    end
+    if known then return known, known:GetText() end
+end
+
 local function onItemTooltip(tooltip, data)
     if not Data.db or not data or not tooltip.AddLine then return end
     if tooltip.IsForbidden and tooltip:IsForbidden() then return end
@@ -118,7 +144,18 @@ local function onItemTooltip(tooltip, data)
     if not list then return end
     local names = {}
     for i, c in ipairs(list) do names[i] = UI.ClassColored(c.name, c.class) end
-    tooltip:AddLine("|cffe6b34d" .. L.TIP_KNOWN_BY .. "|r " .. table.concat(names, ", "), 1, 1, 1, true)
+    local label = "|cffe6b34d" .. L.TIP_KNOWN_BY .. "|r "
+    local message = label .. table.concat(names, "|cffffffff, |r")
+    -- Se añade dentro de la propia línea del requisito para que quede justo debajo.
+    local line, text = anchorLine(tooltip)
+    if line then
+        if not text:find(label, 1, true) then
+            line:SetText(text .. "\n" .. message)
+            tooltip:Show()
+        end
+    else
+        tooltip:AddLine(message, 1, 1, 1, true)
+    end
 end
 
 function Tooltip.Init()

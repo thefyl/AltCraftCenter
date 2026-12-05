@@ -1,4 +1,4 @@
-# AltCraftCenter 0.4.0 (WoW Forever, Interface 16001)
+# AltCraftCenter 0.4.1 (WoW Forever, Interface 16001)
 
 Todas las profesiones y recetas de tus personajes del reino en una ventana.
 

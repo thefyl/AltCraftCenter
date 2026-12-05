@@ -10,6 +10,10 @@ An addon for **World of Warcraft Forever** (Interface 16001) that gathers the pr
 
 ![AltCraftCenter profitability view](images/profitability.png)
 
+### Recipe item tooltip
+
+![Recipe tooltip showing which other character knows it](images/recipe-tooltip.png)
+
 ## Features
 
 - **Account-wide professions:** the highest level of each one and which character has it.
