@@ -3,8 +3,7 @@
 ## Notes: All the professions and recipes of your characters in one window, with crafting cost, sale profit and disenchant profit.
 ## Notes-esES: Todas las profesiones y recetas de tus personajes del reino en una sola ventana, con coste, ganancia y ganancia al desencantar.
 ## Notes-esMX: Todas las profesiones y recetas de tus personajes del reino en una sola ventana, con coste, ganancia y ganancia al desencantar.
-## Author: Kevin
-## Version: 0.3.0
+## Version: 0.4.0
 ## Category: Professions
 ## IconTexture: Interface\Icons\Trade_BlackSmithing
 ## SavedVariables: AltCraftCenterDB
@@ -22,4 +21,5 @@ SkillData.lua
 Pricing.lua
 UI.lua
 ProfessionsHook.lua
+Tooltip.lua
 Core.lua

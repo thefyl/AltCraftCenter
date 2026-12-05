@@ -1,4 +1,4 @@
-# AltCraftCenter 0.3.0 (WoW Forever, Interface 16001)
+# AltCraftCenter 0.4.0 (WoW Forever, Interface 16001)
 
 Todas las profesiones y recetas de tus personajes del reino en una ventana.
 
@@ -23,6 +23,8 @@ vuelve a abrir cada profesión para actualizar los nombres de las secciones.
 - Crear / Crear todo: solo si el personaje tiene la profesión, la receta y los materiales. Si la profesión no está abierta,
   abre la ventana estándar en esa receta para crear ahí, exactamente como siempre.
 - En la ventana estándar añade "Ganancia desencantado" y "También la conocen" bajo las líneas de Auctionator.
+- Al pasar el ratón por un objeto receta (patrón, esquema, fórmula...) indica "Ya la conoce:" con los otros
+  personajes del reino que ya la saben. El actual no se repite: eso ya lo marca el juego.
 - Shift + clic en el objeto o en un componente: lo enlaza en el chat; con la subasta abierta (y sin estar escribiendo), lo busca.
 - Shift + clic en una receta de la columna central: en la subasta busca el objeto y todos sus componentes.
 - La ventana se redimensiona con el tirador de la esquina inferior derecha.

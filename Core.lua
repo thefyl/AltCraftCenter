@@ -161,6 +161,7 @@ function events.ADDON_LOADED(name)
     if name == addonName then
         Data.Init()
         ns.ProfessionsHook.Init()
+        ns.Tooltip.Init()
     end
 end
 local function setupMinimapButton()
@@ -184,6 +185,7 @@ function events.PLAYER_LOGIN()
     setupMinimapButton()
     Data.Me()
     Data.UpdateSkillLevels()
+    C_Timer.After(5, ns.Tooltip.Preload)
     -- Auctionator avisa cada vez que actualiza su base de datos de precios.
     Pricing.WatchAuctionator(function() refresh() end)
 end

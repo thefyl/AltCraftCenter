@@ -17,6 +17,7 @@ An addon for **World of Warcraft Forever** (Interface 16001) that gathers the pr
 - **Recipe details:** reagents you have and are missing, crafting cost, profit from selling and profit from disenchanting.
 - **Profitability tab:** every recipe in one list sorted by profit, either selling (auction or vendor) or disenchanting.
 - **Crafting** from the window itself when the character has the profession, the recipe and the reagents.
+- **Recipe item tooltips:** when you hover a pattern, plan, formula, etc., it shows which of your other characters already know it.
 - **Shortcuts:** Shift + click to link in chat or search the auction house, a minimap button and access to What's Training?.
 
 ## Languages

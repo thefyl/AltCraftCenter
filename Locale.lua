@@ -69,6 +69,7 @@ local english = {
     FAVORITE_ADD = "Add to favorites",
     FAVORITE_REMOVE = "Remove from favorites",
     MINIMAP_TIP = "Left click: open/close",
+    TIP_KNOWN_BY = "Already known by:",
 }
 
 local spanish = {
@@ -138,6 +139,7 @@ local spanish = {
     FAVORITE_ADD = "Añadir a favoritos",
     FAVORITE_REMOVE = "Quitar de favoritos",
     MINIMAP_TIP = "Clic izquierdo: abrir/cerrar",
+    TIP_KNOWN_BY = "Ya la conoce:",
 }
 
 local translations = {esES = spanish, esMX = spanish}
