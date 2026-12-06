@@ -70,6 +70,7 @@ local english = {
     FAVORITE_REMOVE = "Remove from favorites",
     MINIMAP_TIP = "Left click: open/close",
     TIP_KNOWN_BY = "Already known by:",
+    REQUIRES = "Requires:",
 }
 
 local spanish = {
@@ -140,6 +141,7 @@ local spanish = {
     FAVORITE_REMOVE = "Quitar de favoritos",
     MINIMAP_TIP = "Clic izquierdo: abrir/cerrar",
     TIP_KNOWN_BY = "Ya la conoce:",
+    REQUIRES = "Requiere:",
 }
 
 local translations = {esES = spanish, esMX = spanish}

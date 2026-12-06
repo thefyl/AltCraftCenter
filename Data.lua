@@ -218,6 +218,20 @@ local function recipeProfession(recipeID, fallback)
     return fallback
 end
 
+-- Herramienta o lugar que exige la receta (Rueca, Fragua, Yunque...), igual que "Requiere:" de la ventana estándar.
+function Data.ReadTools(recipeID, rec)
+    if not (C_TradeSkillUI and C_TradeSkillUI.GetRecipeRequirements) then return rec end
+    local ok, requirements = pcall(C_TradeSkillUI.GetRecipeRequirements, recipeID)
+    if not ok or type(requirements) ~= "table" then return rec end
+    local tools = {}
+    for _, requirement in ipairs(requirements) do
+        local name = type(requirement) == "table" and requirement.name
+        if type(name) == "string" and name ~= "" and not secret(name) then tools[#tools + 1] = name end
+    end
+    rec.tools = #tools > 0 and tools or nil
+    return rec
+end
+
 function Data.ReadSchematic(recipeID, rec)
     local ok, schematic = pcall(C_TradeSkillUI.GetRecipeSchematic, recipeID, false)
     if not ok or not schematic then return rec end
@@ -295,6 +309,7 @@ function Data.ScanOpenProfession()
             -- favoritos de la ventana estándar: se leen y se muestran también aquí
             if info.favorite then Data.db.options.favorites[recipeID] = true end
             Data.ReadSchematic(recipeID, rec)
+            Data.ReadTools(recipeID, rec)
             Data.db.recipes[recipeID] = rec
             if info.learned then
                 known[recipeID] = true

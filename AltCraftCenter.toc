@@ -4,7 +4,7 @@
 ## Notes-esES: Todas las profesiones y recetas de tus personajes del reino en una sola ventana, con coste, ganancia y ganancia al desencantar.
 ## Notes-esMX: Todas las profesiones y recetas de tus personajes del reino en una sola ventana, con coste, ganancia y ganancia al desencantar.
 ## Author: Thefyl
-## Version: 0.4.1
+## Version: 0.4.2
 ## Category: Professions
 ## IconTexture: Interface\Icons\Trade_BlackSmithing
 ## SavedVariables: AltCraftCenterDB

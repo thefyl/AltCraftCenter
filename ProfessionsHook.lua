@@ -72,6 +72,7 @@ function Hook.Update()
     local recipeID = info.recipeID
     local rec = ensureRecipe(recipeID)
     if not rec then box:Hide(); return end
+    Data.ReadTools(recipeID, rec)
 
     local eval = Pricing.Evaluate(recipeID) or {}
     local lines = {}

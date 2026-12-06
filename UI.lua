@@ -573,6 +573,11 @@ local function buildDetail(parent)
     c.status:SetPoint("RIGHT", c, "RIGHT", -14, 0)
     c.status:SetJustifyH("LEFT")
 
+    c.requires = c:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    c.requires:SetPoint("TOPLEFT", c.status, "BOTTOMLEFT", 0, -3)
+    c.requires:SetPoint("RIGHT", c, "RIGHT", -14, 0)
+    c.requires:SetJustifyH("LEFT")
+
     c.reagentsLabel = c:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     c.reagentsLabel:SetPoint("TOPLEFT", c.iconButton, "BOTTOMLEFT", 0, -16)
     c.reagentsLabel:SetText(L.REAGENTS)
@@ -712,6 +717,11 @@ function UI.RenderDetail()
     end
     c.reason:SetText(reason or "")
     c.status:SetText(Data.ProfessionName(rec.prof) .. (rec.cat and (" · " .. rec.cat) or ""))
+    if rec.tools and #rec.tools > 0 then
+        c.requires:SetText("|cffff4040" .. L.REQUIRES .. "|r |cffffffff" .. table.concat(rec.tools, ", ") .. "|r")
+    else
+        c.requires:SetText("")
+    end
 
     -- Reactivos
     local anchor = c.reagentsLabel
